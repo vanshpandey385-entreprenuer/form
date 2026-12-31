@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>FORM Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app-1.css">
+
+<link rel="stylesheet" href="css/app-2.css">
+
+</head>
+<body data-tab=home data-theme=dark>
+<nav id=nav><button class='nb on' data-t=home><svg viewBox='0 0 24 24'><path d='M3 11l9-8 9 8v10h-6v-6H9v6H3z'/></svg><span>Home</span></button><button class=nb data-t=work><svg viewBox='0 0 24 24'><path d='M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12'/></svg><span>Workouts</span></button><button class=fab id=fab aria-label='Start workout'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><button class=nb data-t=prog><svg viewBox='0 0 24 24'><path d='M4 20V11M10 20V4M16 20v-7M22 20H2'/></svg><span>Progress</span></button><button class=nb data-t=prof><svg viewBox='0 0 24 24'><circle cx='12' cy='8' r='4'/><path d='M4 21c0-4 4-6 8-6s8 2 8 6'/></svg><span>Profile</span></button></nav>
+<div id=gw><div class=gwc><div class=gtop><span id=gProg></span><button class=btn id=gExit>Exit</button></div><div class=gbar><i id=gFill></i></div><div id=gBody></div></div></div>
+<div id=ob><div class=obc><h2>Build your personal plan</h2><p class=note>Answer a few questions about your body and routine. Your calories, protein and weekly schedule are calculated from them. Everything stays in this browser.</p><div class=fg id=fg></div><p class=note id=err></p><div class=actions><button class='btn p' id=bSave>Create my plan</button><button class=btn id=bCancel>Cancel</button></div></div></div>
+<div class="wrap">
+<header class="top"><div class=gr><div class=av id=gAv>V</div><div><small id=gHi></small><b id=gName>Vansh</b></div></div><div class="date"><span id="today"></span><button class=btn id=thm></button></div></header>
+<section class="hero t-home">
+<div><h2 id="hT"></h2><p id="hS"></p><span class="chip" id="hC"></span><span class="chip o" id="hP"></span><button class="btn p" id="bStart2">Start workout</button></div>
+<div class="ring"><svg width="132" height="132" viewBox="0 0 132 132"><circle cx="66" cy="66" r="55" fill="none" stroke="#0d3a35" stroke-width="12"/><defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ff0dc"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs><circle id="arc" cx="66" cy="66" r="55" fill="none" stroke="#5eead4" stroke-width="12" stroke-linecap="round" stroke-dasharray="345.6" stroke-dashoffset="345.6"/></svg><div class="c"><b id="pct">0%</b><small>this week</small></div></div>
+</section>
+<section class="stats t-home">
+<div class="stat"><span>Day streak</span><strong id="sSt">0</strong></div>
+<div class="stat"><span>Workouts done</span><strong id="sTot">0</strong></div>
+<div class="stat"><span>Plan progress</span><strong id="sWk"></strong></div>
+</section>
+<section class="panel t-home" id="dash"></section>
+<section class="panel t-prog" id="hist"></section>
+<section class="panel t-home" id="nut"></section>
+<section class='t-prof' id=profile><div id=pf></div></section>
+<div class="grid">
+<main class="t-work">
+<section class="panel">
+<nav class="week" id="week" aria-label="This week"></nav>
+<div class="head"><div><h2 id="dT"></h2><p id="dD"></p></div><span class="status" id="st"></span></div>
+<p class="note" id="setup" style="margin:0 0 12px"></p>
+<div class="split"><div class="side"><div id="vp" class="box"></div><div id="info" class="box"></div><div class="actions"><button class="btn p" id="bStart">Start today’s workout</button><button class="btn" id="bDone">Mark day complete</button><button class="btn" id="bDay">Clear this day</button><button class="btn" id="bWeek">Clear this week</button></div>
+</div><div class="list" id="list"></div></div>
+<p class="note">Everything here needs only dumbbells, the floor and a wall. No gym bench or machine. Warm up for 5 minutes first. Stop if you feel pain, dizziness or unusual discomfort. Ticks are saved in this browser.</p>
+</section>
+</main>
+<aside>
+<section class="panel phase t-prog" id="phase"></section>
+<section class="panel pl t-work"><h3>Plate guide</h3><p><b>4 kg:</b> one 2 kg plate on each end</p><p><b>6 kg:</b> one 3 kg plate on each end</p><p><b>10 kg:</b> one 2 kg and one 3 kg plate on each end (uses all 8 plates)</p><p class="last">Numbers are plates per dumbbell. Add the weight of your bar if you want the exact total.</p></section>
+<section class="panel t-prog"><h3>12-month roadmap</h3><div class="road" id="road"></div><div class="names"><span>Foundation</span><span>Build</span><span>Intensify</span><span>Refine</span></div></section>
+<section class="panel t-prog"><h3>Weekly check-in</h3>
+<div class="f"><input id="iW" type="number" step="0.1" placeholder="Weight (kg)" aria-label="Weight in kg"><input id="iC" type="number" step="0.1" placeholder="Waist (cm)" aria-label="Waist in cm"></div>
+<button class="btn p" id="bBody">Save check-in</button><div class="last" id="last"></div></section>
+
+</aside>
+</div>
+</div>
+<script src="js/app-1.js"></script>
+<script src="js/app-2.js"></script>
+
+<script src="js/app-3.js"></script>
+
+
+<script src="js/app-4.js"></script>
+<link rel="stylesheet" href="css/app-3.css">
+<link rel="stylesheet" href="css/app-4.css">
+<button id="cBtn">Ask coach</button>
+<div id="cBox" hidden role="dialog" aria-label="Coach">
+<header><strong>Your coach</strong><span><button id="cCfg">Setup</button> <button id="cNew">Clear chat</button> <button id="cX">Close</button></span></header>
+<div id="cSet" hidden>
+<label>Gemini API key (free from aistudio.google.com)<input id="cKey" type="password" autocomplete="off"></label>
+<label>About you: age, height, weight, goal, food (veg or not), budget, injuries or health conditions<textarea id="cMe" rows="4"></textarea></label>
+<p>Your messages, these details and your workout log are sent to Google. On the free tier Google may use them to improve its products.</p>
+<button id="cSave">Save</button>
+</div>
+<div id="cLog" aria-live="polite"></div>
+<div id="cRow"><input id="cIn" placeholder="Ask about training or food" aria-label="Message"><button id="cGo">Send</button></div>
+</div>
+<script src="js/app-5.js"></script>
+<link rel="stylesheet" href="css/app-5.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/app-6.css">
+
+</body>
+</html>

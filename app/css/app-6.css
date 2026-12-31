@@ -1,0 +1,90 @@
+html body[data-theme=dark] {
+    --bg: #0d0e0c;
+    --panel: #171915;
+    --card: #1f221b;
+    --line: #2b2e25;
+    --text: #f2f3ec;
+    --muted: #a7ab9d;
+    --h: #d4ff3f;
+    --num: #d4ff3f;
+    --btn: #d4ff3f;
+    --btnt: #11130b;
+    --soft: rgba(212, 255, 63, .12);
+    --softb: rgba(212, 255, 63, .4);
+    --nav: #171915;
+    --c1: #d4ff3f;
+    --c2: #d4ff3f;
+    --teal: #d4ff3f;
+    --mint: #d4ff3f;
+    --ink: #11130b
+}
+
+html body[data-theme=light] {
+    --bg: #f2f3ec;
+    --panel: #fff;
+    --card: #eaecdf;
+    --line: #d5d8c8;
+    --text: #11130b;
+    --muted: #50554a;
+    --h: #4a5f00;
+    --num: #4a5f00;
+    --btn: #d4ff3f;
+    --btnt: #11130b;
+    --soft: rgba(120, 150, 0, .14);
+    --softb: #7c9400;
+    --nav: #fff;
+    --c1: #5d7600;
+    --c2: #5d7600;
+    --teal: #4a5f00;
+    --mint: #4a5f00;
+    --ink: #11130b
+}
+
+html body[data-theme] {
+    background: var(--bg) !important;
+    font-family: Inter, sans-serif
+}
+
+html body[data-theme] :is(h1, h2, .logo, .brand, .stats .stat strong) {
+    font-family: 'Bebas Neue', Impact, sans-serif !important;
+    font-weight: 400 !important;
+    text-transform: uppercase;
+    letter-spacing: .02em !important
+}
+
+html body[data-theme] h2 {
+    font-size: 42px;
+    line-height: 1
+}
+
+html body[data-theme] .hero h2 {
+    font-size: clamp(56px, 8vw, 110px);
+    line-height: .95
+}
+
+html body[data-theme] .stats .stat strong {
+    font-size: 40px;
+    color: var(--h)
+}
+
+html body[data-theme] :is(.panel, .stat, .box, .card, .day, .btn, .nb, .fab, #cBtn, #cBox, .status, #thm, .info div) {
+    border-radius: 4px !important
+}
+
+html body[data-theme] :is(.btn.p, .fab, #cBtn, #bStart2#bStart2) {
+    border: 1px solid var(--btn) !important;
+    font-family: Inter, sans-serif;
+    font-weight: 700
+}
+
+html body[data-theme=dark] .wrap>.hero {
+    background: radial-gradient(ellipse at 85% 30%, #d4ff3f2e, transparent 55%), var(--panel) !important
+}
+
+html body[data-theme=light] :is(.day.on, .day.sel, .bars i) {
+    border-color: #5d7600 !important
+}
+
+html body[data-theme=light] .bars i {
+    background: #5d7600 !important
+}

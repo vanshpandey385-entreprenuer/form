@@ -1,0 +1,293 @@
+body[data-theme=dark] {
+    --bg: #131418;
+    --panel: #1c1e24;
+    --card: #262932;
+    --line: rgba(255, 255, 255, .11);
+    --text: #f5f3f0;
+    --muted: #c0bfc4;
+    --h: #ff8a50;
+    --btn: #ff6a2c;
+    --btnt: #1a0d06;
+    --num: #ff8a50;
+    --stat: #1c1e24;
+    --statb: #383b45;
+    --soft: rgba(255, 106, 44, .13);
+    --softb: rgba(255, 106, 44, .45);
+    --nav: #18191e;
+    --ov: rgba(19, 20, 24, .96);
+    --vidbg: #111216;
+    --sw: #565a66;
+    --c1: #ff8a50;
+    --c2: #ff6a2c;
+    --teal: #ff6a2c;
+    --ink: #1a0d06;
+    --mint: #ffab80
+}
+
+body[data-theme=light] {
+    --bg: #f2f3f5;
+    --panel: #fff;
+    --card: #eceef1;
+    --line: rgba(23, 25, 30, .13);
+    --text: #17191e;
+    --muted: #50555f;
+    --h: #b23c0a;
+    --btn: #c2410c;
+    --btnt: #fff;
+    --num: #b23c0a;
+    --stat: #fff;
+    --statb: #dcdfe4;
+    --soft: rgba(194, 65, 12, .08);
+    --softb: rgba(194, 65, 12, .4);
+    --nav: #fff;
+    --ov: rgba(242, 243, 245, .96);
+    --vidbg: #eceef1;
+    --sw: #b9bdc5;
+    --c1: #b23c0a;
+    --c2: #c2410c;
+    --teal: #c2410c;
+    --ink: #fff;
+    --mint: #b23c0a
+}
+
+body[data-theme] {
+    background: var(--bg) !important;
+    --ac: var(--h) !important;
+    --deep: var(--btn)
+}
+
+body[data-theme] .panel,
+body[data-theme] #nav {
+    background: var(--panel) !important
+}
+
+body[data-theme] .card {
+    background: var(--card) !important;
+    --c: var(--btn) !important
+}
+
+body[data-theme] .hero {
+    background: linear-gradient(135deg, var(--soft), transparent), var(--panel) !important;
+    color: var(--text)
+}
+
+body[data-theme] .hero :is(h2, p) {
+    color: var(--text) !important
+}
+
+body[data-theme] .wrap .hero .chip {
+    color: var(--text) !important;
+    background: var(--soft) !important;
+    border-color: var(--softb) !important
+}
+
+body[data-theme] .ring circle:not(#arc) {
+    stroke: var(--line)
+}
+
+body[data-theme] .ring stop {
+    stop-color: var(--btn)
+}
+
+body[data-theme] #arc {
+    stroke: var(--btn)
+}
+
+body[data-theme] .ring :is(b, strong, span, small, text) {
+    color: var(--text);
+    fill: var(--text)
+}
+
+body[data-theme] :is(.btn.p, .fab, #bStart2, .status.ok, .m.now, .play) {
+    background: var(--btn) !important;
+    color: var(--btnt) !important;
+    border-color: var(--btn) !important
+}
+
+body[data-theme] .play::after {
+    border-left-color: var(--btnt) !important
+}
+
+body[data-theme] .nb.on {
+    background: var(--soft) !important;
+    color: var(--h) !important
+}
+
+body[data-theme] .ex::before,
+body[data-theme] .info div {
+    --c: var(--btn) !important
+}
+
+body[data-theme] .ex::before {
+    color: var(--btnt)
+}
+
+body[data-theme] .bars i {
+    background: var(--btn) !important
+}
+
+/* slim rows */
+.list .card .vid {
+    display: none !important
+}
+
+body[data-theme] .list .card {
+    margin-bottom: 6px;
+    border-radius: 12px
+}
+
+body[data-theme] .list .ex {
+    padding: 10px 14px;
+    gap: 12px
+}
+
+body[data-theme] .list .nm {
+    font-size: 16px
+}
+
+body[data-theme] .list .mt {
+    font-size: 14px
+}
+
+body[data-theme] .list .ex::before {
+    width: 28px;
+    height: 28px;
+    font-size: 13px
+}
+
+body[data-theme] .list .card.sel {
+    outline: 2px solid var(--btn);
+    outline-offset: -2px
+}
+
+.card:focus-visible {
+    outline: 2px solid var(--btn)
+}
+
+/* video, details and buttons together */
+#vp,
+#info {
+    grid-area: auto !important;
+    position: static !important
+}
+
+.side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0
+}
+
+@media(min-width:1100px) {
+    body[data-theme] .split {
+        grid-template-columns: minmax(0, 1fr) minmax(340px, 1fr);
+        grid-template-areas: none;
+        grid-template-rows: auto;
+        align-items: start
+    }
+
+    .split>.side {
+        grid-column: 2;
+        grid-row: 1
+    }
+
+    .split>.list {
+        grid-column: 1;
+        grid-row: 1
+    }
+}
+
+@media(min-width:1100px) and (min-height:900px) {
+    .side {
+        position: sticky;
+        top: 16px
+    }
+}
+
+/* home */
+body[data-theme] .wrap>.hero,
+body[data-theme] .wrap>.stats {
+    grid-column: 1/-1
+}
+
+body[data-theme] .wrap .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: none
+}
+
+body[data-theme] .stats .stat {
+    min-height: 0;
+    padding: 12px 14px
+}
+
+body[data-theme] .stats .stat strong {
+    font-size: 26px
+}
+
+@media(min-width:1024px) {
+    body[data-tab=home] #nav .fab {
+        display: none !important
+    }
+}
+
+/* charts and readability */
+body[data-theme] .bars {
+    height: 96px
+}
+
+body[data-theme] .bars div {
+    font-size: 13px
+}
+
+.empty {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 6px 0 14px
+}
+
+body[data-theme] :is(.note, .mt, small, .stat span) {
+    font-size: 14px
+}
+
+body[data-theme] .hero #bStart2 {
+    background: var(--btn) !important;
+    color: var(--btnt) !important
+}
+
+body[data-theme] :is(.av, .big-av) {
+    background: var(--btn) !important;
+    color: var(--btnt) !important
+}
+
+@media(min-width:1100px) {
+    body[data-theme] .split {
+        display: grid !important
+    }
+
+    body[data-theme] .split>.side {
+        grid-area: 1/2 !important;
+        width: auto;
+        margin: 0
+    }
+
+    body[data-theme] .split>.list {
+        grid-area: 1/1 !important;
+        width: auto
+    }
+
+    body[data-theme] .side>* {
+        width: 100%;
+        max-width: none;
+        margin: 0
+    }
+}
+
+body[data-theme] .list .card .ex::before {
+    background: var(--btn);
+    color: var(--btnt)
+}
+
+body[data-theme] .side #frame {
+    max-width: max(230px, 27vh);
+    margin-inline: auto
+}

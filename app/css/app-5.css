@@ -1,0 +1,65 @@
+html body[data-theme] #bStart2#bStart2#bStart2 {
+    background: var(--btn) !important;
+    background-image: none !important;
+    color: var(--btnt) !important;
+    border-color: var(--btn) !important
+}
+
+body[data-theme] {
+    background-image: none !important
+}
+
+body[data-theme] :is(.panel, .stat, .card, .hero, #nav, .box, .info div, #cBox, #cBtn, .fab, .btn) {
+    box-shadow: none !important;
+    text-shadow: none;
+    letter-spacing: normal
+}
+
+body[data-theme] :is(.panel, .stat, .hero, .box) {
+    border-radius: 10px !important;
+    background: var(--panel) !important;
+    border: 1px solid var(--line) !important
+}
+
+body[data-theme] :is(.card, .btn, .day, .fab, #cBtn, .status, .chip, .info div) {
+    border-radius: 8px !important
+}
+
+body[data-theme] :is(.card, .info div) {
+    border-left-width: 1px !important;
+    border-left-color: var(--line) !important
+}
+
+body[data-theme] .hero::before,
+body[data-theme] .hero::after {
+    display: none !important
+}
+
+body[data-theme] .wrap .hero .chip {
+    background: none !important;
+    border: 0 !important;
+    padding: 0;
+    margin-right: 16px;
+    color: var(--muted) !important
+}
+
+body[data-theme] .stats .stat strong {
+    color: var(--text)
+}
+
+body[data-theme] .panel h3 {
+    color: var(--text)
+}
+
+body[data-theme] .top * {
+    text-transform: none !important;
+    letter-spacing: normal
+}
+
+body[data-theme] * {
+    animation: none !important
+}
+
+body[data-theme] :is(.card, .btn, .stat, .panel):hover {
+    transform: none !important
+}
