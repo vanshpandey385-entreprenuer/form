@@ -1,0 +1,97 @@
+/* Coach panel */
+#cBtn {
+  position: fixed;
+  right: 16px;
+  bottom: 104px;
+  z-index: 40;
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 20px;
+  background: var(--btn);
+  color: var(--btnt);
+  font: 700 15px inherit;
+  cursor: pointer;
+}
+@media (min-width: 1024px) {
+  #cBtn {
+    bottom: 24px;
+  }
+}
+#cBox {
+  position: fixed;
+  right: 12px;
+  bottom: 12px;
+  z-index: 60;
+  width: min(420px, calc(100% - 24px));
+  height: min(640px, calc(100% - 24px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+}
+#cBox[hidden] {
+  display: none;
+}
+#cBox header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+#cBox button {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+}
+#cBox input,
+#cBox textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+#cLog {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+#cLog p {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--card);
+  white-space: pre-wrap;
+  font-size: 15px;
+}
+#cLog p.me {
+  align-self: flex-end;
+  background: var(--soft);
+}
+#cSet {
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+}
+#cSet[hidden] {
+  display: none;
+}
+#cRow {
+  display: flex;
+  gap: 8px;
+}

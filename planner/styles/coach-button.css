@@ -1,0 +1,62 @@
+/* Coach button placement */
+#forest {
+  opacity: 0.12 !important;
+}
+#info {
+  order: -2 !important;
+}
+#vp {
+  order: 0 !important;
+}
+#info > .note,
+#info > h3 + p + p {
+  display: none !important;
+}
+#info {
+  padding: 10px 12px !important;
+}
+#info h3,
+#info p {
+  margin: 0 0 6px !important;
+}
+#frame {
+  height: 48vh !important;
+}
+@media (min-width: 1024px) {
+  #nav {
+    width: 84px !important;
+  }
+  #nav .fab {
+    width: 72px !important;
+    font-size: 0 !important;
+  }
+  #nav .nb {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 72px !important;
+    height: 58px !important;
+    gap: 4px;
+    padding: 0 !important;
+  }
+  #nav .nb span {
+    display: block !important;
+    position: static !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    width: auto !important;
+    font-size: 11px !important;
+    transform: none !important;
+    background: none !important;
+    color: inherit;
+  }
+  #nav #cBtn {
+    position: static !important;
+    width: 72px !important;
+    padding: 8px 2px !important;
+    font-size: 11px !important;
+    margin: 4px 0 0 !important;
+    box-shadow: none !important;
+  }
+}

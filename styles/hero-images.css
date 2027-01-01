@@ -1,0 +1,29 @@
+/* Background images */
+#home .hero {
+  --img: url('https://images.unsplash.com/photo-1637430308606-86576d8fef3c?fm=jpg&q=60&w=1600&auto=format&fit=crop');
+}
+#workout .banner {
+  --img: url('https://images.unsplash.com/photo-1728486145245-d4cb0c9c3470?fm=jpg&q=60&w=1600&auto=format&fit=crop');
+}
+#app .banner {
+  --img: url('https://images.unsplash.com/photo-1589579234096-25cb6b83e021?fm=jpg&q=60&w=1600&auto=format&fit=crop');
+}
+#register .banner {
+  --img: url('https://images.unsplash.com/photo-1493690283958-32df2c86326e?fm=jpg&q=60&w=1600&auto=format&fit=crop');
+}
+#login .banner {
+  --img: url('https://images.unsplash.com/photo-1638536534782-6c7cf0802d1b?fm=jpg&q=60&w=1600&auto=format&fit=crop');
+}
+.page[hidden],
+footer[hidden],
+.run[hidden] {
+  display: none !important;
+}
+@media (min-width: 701px) {
+  .pics figure:nth-child(2) {
+    transform: translateY(28px);
+  }
+  .pics {
+    margin-bottom: 28px;
+  }
+}

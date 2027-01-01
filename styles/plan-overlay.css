@@ -1,0 +1,40 @@
+/* Full screen plan view */
+#av {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #111113;
+  display: flex;
+  flex-direction: column;
+}
+#av[hidden] {
+  display: none;
+}
+#av > div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 14px;
+  border-bottom: 1px solid #303036;
+}
+#av b {
+  margin-right: auto;
+  color: var(--a);
+  font:
+    26px Anton,
+    Impact,
+    sans-serif;
+}
+#av button {
+  background: none;
+  color: var(--tx);
+  border: 1px solid #303036;
+  border-radius: 20px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+#fr {
+  flex: 1;
+  border: 0;
+  width: 100%;
+}

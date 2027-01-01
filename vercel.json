@@ -1,0 +1,7 @@
+{
+  "rewrites": [
+    { "source": "/:page(workout|app|login|register)", "destination": "/index.html" },
+    { "source": "/plan", "destination": "/index.html" },
+    { "source": "/plan/:tab(home|workouts|progress|profile)", "destination": "/index.html" }
+  ]
+}

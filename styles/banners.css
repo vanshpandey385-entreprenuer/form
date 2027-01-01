@@ -1,0 +1,5 @@
+/* Banner shading */
+body .hero::after,
+body .banner::after {
+  background: linear-gradient(#11111380, #1111134d 55%, #111113);
+}
