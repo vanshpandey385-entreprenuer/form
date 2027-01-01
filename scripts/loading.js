@@ -1,4 +1,4 @@
-/* Boot screen, request bar, duplicate-submit guard and AI consent */
+/* Boot screen, request bar, duplicate-submit guard */
 (() => {
   const css = document.createElement('style');
   css.textContent = `#boot{position:fixed;inset:0;z-index:999;display:grid;place-content:center;text-align:center;gap:8px;background:#111113;color:#f4f4f6;font:700 15px system-ui}
@@ -16,10 +16,6 @@
   let active = 0;
   const real = window.fetch.bind(window);
   window.fetch = async (url, options = {}) => {
-    if (String(url).includes('generativelanguage') && !localStorage.getItem('formAiConsent')) {
-      if (!confirm('Send your message, profile details, workout log and any photo you chose to Google Gemini? On the free tier Google may use it to improve its products.')) throw new Error('AI consent declined');
-      localStorage.setItem('formAiConsent', '1');
-    }
     active++; bar.hidden = false;
     try { return await real(url, { signal: AbortSignal.timeout(30000), ...options }); }
     finally { if (!--active) bar.hidden = true; }

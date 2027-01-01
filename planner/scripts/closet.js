@@ -51,16 +51,6 @@
     ${both('Shoulders', sw - 5, 70, 10, 9)}${both('Chest', sw / 2.4, 84, sw / 2.6, 11)}${both('Arms', sw + 4, 100, 6, 20)}${both('Back', sw * 0.62, 106, 5, 15)}
     ${e('Core', 100, 128, ww * 0.55, 27)}${both('Glutes', hw / 2, 170, hw / 2.4, 10)}${both('Legs', hw / 2 + 2, 212, hw / 3.4, 32)}${both('Legs', hw / 2 + 4, 274, hw / 5, 22)}</svg>`;
   }
-  const aiKey = () => { try { return localStorage.getItem('hg_coach_key') || ''; } catch (e) { return ''; } };
-  async function aiScan(b64) {
-    const text = 'Look at this full body photo. Reply with JSON only: {"shoulder":n,"waist":n,"hip":n}, each the visible front width divided by the body height. No other comment.';
-    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent', {
-      method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': aiKey() },
-      body: JSON.stringify({ contents: [{ parts: [{ text }, { inlineData: { mimeType: 'image/jpeg', data: b64 } }] }], generationConfig: { responseMimeType: 'application/json' } }),
-    });
-    const d = await r.json();
-    return JSON.parse(d.candidates[0].content.parts[0].text);
-  }
   const shrink = (src, w, h, max) => {
     const c = document.createElement('canvas'), k = Math.min(1, max / Math.max(w, h));
     c.width = w * k; c.height = h * k;
@@ -76,16 +66,10 @@
 
   let stream = null, timer = null;
   const stop = () => { clearInterval(timer); stream && stream.getTracks().forEach((t) => t.stop()); stream = null; };
-  async function scanned(canvas) {
-    const msg = Q('scanMsg');
+  function scanned() {
     S.me.scanned = ds(now);
     delete S.me.scan;
-    if (Q('useAi').checked && aiKey()) {
-      msg.textContent = 'Reading your proportions…';
-      try { S.me.scan = await aiScan(canvas.toDataURL('image/jpeg', 0.8).split(',')[1]); } catch (e) { S.me.note = 'AI could not read the photo, so the model uses your measurements.'; }
-    }
-    if (S.me.scan) delete S.me.note;
-    else S.me.note = S.me.note || 'Photo taken. The model is shaped from your measurements. For AI proportions, add a Gemini key in Ask coach and tick the box.';
+    S.me.note = 'Photo taken. The model is shaped from your measurements.';
     save(); body();
   }
   async function camera() {
@@ -114,7 +98,7 @@
     const { all } = work(), total = Object.values(all).reduce((a, b) => a + b, 0), best = Object.keys(all).sort((a, b) => all[b] - all[a]);
     Q('bodyTab').innerHTML = `<div class="panel"><h3>1. Scan your body</h3><p class="note">Stand straight, full body in the frame, in fitted clothes. Your photo is not saved.</p>
       <video id="cam" playsinline muted hidden></video><div class="actions"><button class="btn p" id="open">Open camera</button><button class="btn" id="snap" hidden>Capture in 5 seconds</button><label class="btn">Upload photo<input type="file" id="pic" accept="image/*" hidden></label></div>
-      <label class="tick"><input type="checkbox" id="useAi"> Send this photo to Google Gemini to read my proportions</label><p class="note" id="scanMsg">${esc(m.note || (m.scanned ? 'Last scan: ' + m.scanned : ''))}</p></div>
+      <p class="note" id="scanMsg">${esc(m.note || (m.scanned ? 'Last scan: ' + m.scanned : ''))}</p></div>
       <div class="panel"><h3>2. Your measurements (cm)</h3><div class="fields"><label>Gender<select id="m_g">${['Male', 'Female', 'Other'].map((o) => `<option${o === m.g ? ' selected' : ''}>${o}</option>`).join('')}</select></label>${field('h', 'Height')}${field('neck', 'Neck')}${field('chest', 'Chest')}${field('waist', 'Waist')}${field('hip', 'Hip')}</div><button class="btn p" id="saveMe">Save measurements</button></div>
       <div class="panel"><h3>Your body model</h3><p class="note">Brighter muscles have had more training. The model is an illustration, not a medical scan.</p>${figure()}</div>
       <div class="panel"><h3>Your progress in words</h3><p><b>Body fat:</b> ${f ? `about ${f}% (tape measure estimate). ${change}.` : 'add height, neck, waist and hip to get an estimate.'}</p>

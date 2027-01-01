@@ -118,14 +118,6 @@
     else alert('Could not delete the account. Please try again.');
   };
   $('#out').after(del);
-  const del = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Delete account', className: $('#out').className });
-  del.onclick = async () => {
-    if (!session || !confirm('Permanently delete your account and registration details?')) return;
-    const r = await fetch('/api/session?account=1', { method: 'DELETE' });
-    if (r.ok) $('#out').onclick();
-    else alert('Could not delete the account. Please try again.');
-  };
-  $('#out').after(del);
   label();
   // The server decides whether a saved login is still valid.
   if (session)

@@ -138,13 +138,14 @@ function sectionOf(path) {
   return path.slice(1) || 'home';
 }
 function view() {
-  const h = sectionOf(location.pathname),
-    solo = SOLO.includes(h);
-  all('main .page').forEach((p) => (p.hidden = solo ? p.id !== h : SOLO.includes(p.id)));
-  q('main>.run') && (q('main>.run').hidden = solo);
-  q('#ft').hidden = solo;
+  let h = sectionOf(location.pathname);
+  if (!document.querySelector(`main .page#${CSS.escape(h)}`)) h = 'home';
+  all('main .page').forEach((p) => (p.hidden = p.id !== h));
+  q('main>.run') && (q('main>.run').hidden = h !== 'home');
+  q('#ft').hidden = h === 'login' || h === 'register';
+  document.title = h === 'home' ? 'FORM · Gym and home workouts' : `FORM · ${h[0].toUpperCase() + h.slice(1)}`;
   req();
-  return solo;
+  return true;
 }
 const io = new IntersectionObserver(
   (es) =>

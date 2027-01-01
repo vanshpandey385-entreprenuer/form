@@ -10,4 +10,3 @@ Routes: /  /workout  /app  /login  /register  /plan/home|workouts|progress|profi
 Vercel variables: DATABASE_URL, GMAIL_USER, GMAIL_APP_PASSWORD, SITE_URL
 
 Live prices: add SERPAPI_KEY (serpapi.com) in Vercel variables. Without it the app shows store links.
-Body scan with AI uses the Gemini key saved in Ask coach.
