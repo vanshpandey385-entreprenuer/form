@@ -106,7 +106,7 @@ function close(){av.hidden=true;document.body.style.overflow='';fr.removeAttribu
 window.goRegister=()=>{close();location.hash='register'};window.openPlan=open;$('#back').onclick=close;const dm=$('#demo');dm.textContent='Open the plan saved on this device';dm.onclick=()=>get('formProfile')||get('formApp_v1')?open():window.goRegister();
 $('#out').onclick=()=>{session=null;try{localStorage.removeItem(SK)}catch(e){}label();close()};
 $('header a[href="#login"]').addEventListener('click',e=>{if(session){e.preventDefault();e.stopPropagation();open()}});
-$('#lf').onsubmit=async e=>{e.preventDefault();const m=$('#lmsg');if(true){m.textContent="Login isn't connected yet. You can try the app without an account.";return}m.textContent='Checking…';
+$('#lf').onsubmit=async e=>{e.preventDefault();const m=$('#lmsg');if(!ENDPOINT){m.textContent="Login isn't connected yet. You can try the app without an account.";return}m.textContent='Checking…';
 try{const body=new URLSearchParams(new FormData(e.target));body.set('action','login');const r=await(await fetch(ENDPOINT,{method:'POST',body})).json();
 if(!r.ok){m.textContent=r.wait?'Too many tries. Wait 15 minutes.':'Wrong email or password.';return}
 session={email:r.email,profile:r.profile};put(SK,session);e.target.reset();m.textContent='';label();open()}catch(x){m.textContent="We couldn't reach the server. Please try again."}};

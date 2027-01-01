@@ -1,8 +1,11 @@
+import login from './_login.js';
 import { neon } from '@neondatabase/serverless';
 import nodemailer from 'nodemailer';
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ ok: false });
+
+  if (req.body.action === 'login') return login(neon(process.env.DATABASE_URL), req.body, res);
 
   const answers = { ...req.body };
   const email = String(answers.email || '').trim().toLowerCase();
