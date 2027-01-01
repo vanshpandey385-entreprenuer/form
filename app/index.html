@@ -501,7 +501,7 @@ $('fg').innerHTML=FLD.map(f=>`<label>${f[1]}${Array.isArray(f[2])?`<select id=f_
 function openOb(){if(parent.goRegister&&parent!==window)parent.goRegister();else location.href='/#register'}
 $('bSave').onclick=()=>{const p={};FLD.forEach(f=>p[f[0]]=$('f_'+f[0]).value);const a=+p.age,h=+p.h,w=+p.w;if(!(a>=14&&a<=80&&h>=120&&h<=230&&w>=30&&w<=200)){$('err').textContent='Please enter a valid age (14–80), height in cm and weight in kg.';return}$('err').textContent='';S.prof=p;save();applyProfile();setPhase();nut();$('ob').classList.remove('on');render()};
 $('bCancel').onclick=()=>$('ob').classList.remove('on');
-function nut(){const p=S.prof,el=$('nut');if(!p){el.innerHTML='';return}
+function nut(){const p=S.prof,el=$('nut');if(!p||!+p.age){el.innerHTML='';return}
 const w=+p.w,h=+p.h,a=+p.age,bmr=10*w+6.25*h-5*a+(p.sex==='Male'?5:-161),tdee=bmr*(p.act.startsWith('Mostly')?1.4:p.act.startsWith('Light')?1.55:1.7);
 const minor=a<18,lose=p.goal.startsWith('Lose')&&!minor,gain=p.goal.startsWith('Build');
 const kc=Math.round(Math.max(tdee+(gain?300:lose?-450:0),bmr)/10)*10,pr=Math.round(w*(lose?2:1.8)),fat=Math.round(kc*.25/9),carb=Math.round((kc-pr*4-fat*9)/4),pm=Math.round(pr/4);
@@ -588,13 +588,15 @@ $('dAll').onclick=()=>{if(confirm('Delete ALL your data on this device?')){try{l
 const hr=new Date().getHours();$('gHi').textContent=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening';
 const W=parent.FORM_PROFILE;
 if(W){const injury={Back:'Lower back',Shoulder:'Shoulder',Knee:'Knee',Wrist:'Wrist'}[W.injury]||'None';
-S.prof={age:W.age,sex:W.sex,h:W.height,w:W.weight,wa:W.waist||'',goal:W.goal,act:W.activity,diet:W.diet==='Vegan'?'Vegetarian':W.diet,exp:W.experience,days:W.days,arms:W.focus==='Arms'?'Yes':'No',slp:W.sleep,inj:injury};save();
+const goals={'Lose fat':'Lose fat and tone','Recomposition':'Recomposition (slow, both)'};
+S.prof={age:'—',sex:'—',h:W.height,w:W.weight,wa:'',goal:goals[W.goal]||W.goal,act:'Not set',diet:W.diet==='Vegan'?'Vegetarian':W.diet,exp:'Beginner',days:String(Math.max(4,+W.days||6)),arms:W.focus==='Arms'?'Yes':'No',slp:W.sleep,inj:injury};save();
 if(W.name){$('gName').textContent=W.name;$('gAv').textContent=W.name[0].toUpperCase()}}
 applyProfile();setPhase();nut();if(!S.prof)openOb();
 if(W){const notes=[];
 if(W.workout==='Gym'||W.equipment==='Without dumbbells')notes.push('This plan is for home dumbbell training. A plan for your setup is not ready yet.');
 if(W.diet==='Vegan')notes.push('You chose vegan: swap any dairy for soy or other plant foods.');
 if(['Neck','Elbow','Hip','Ankle','Other'].includes(W.injury))notes.push('This plan does not adjust for your injury. Check with a doctor or physiotherapist before training.');
+if(+W.days<4)notes.push('This app plans 4 to 6 days a week, so you are seeing 4. Rest more if you chose fewer.');
 if(notes.length){const p=document.createElement('p');p.style.cssText='padding:12px;border:1px solid;border-radius:10px';p.textContent=notes.join(' ');$('nut').before(p)}}
 const h0=HM[location.hash.slice(1)];if(h0)tab(h0);
 render();
