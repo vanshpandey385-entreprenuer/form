@@ -44,6 +44,9 @@ export default async function handler(req, res) {
   if (password.length < 8 || password.length > 100) return page(res, 400, form);
 
   const hash = hashPassword(password);
+  await sql`delete from sessions where email = (select email from registrations where id = ${row.id})`;
+  await sql`update registrations set password_hash = null
+    where id <> ${row.id} and email = (select email from registrations where id = ${row.id})`;
   await sql`update registrations set password_hash = ${hash}, verified = true
     where id = ${row.id} and password_hash is null`;
 

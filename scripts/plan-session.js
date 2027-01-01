@@ -63,6 +63,7 @@
   dm.onclick = () =>
     get('formProfile') || get('formApp_v1') ? window.openPlan() : window.goRegister();
   $('#out').onclick = () => {
+    fetch('/api/session', { method: 'DELETE' }).catch(() => {});
     session = null;
     try {
       localStorage.removeItem(SK);
@@ -84,6 +85,9 @@
       m.textContent = "Login isn't connected yet. You can try the app without an account.";
       return;
     }
+    const submit = e.target.querySelector('button');
+    if (submit.disabled) return;
+    submit.disabled = true;
     m.textContent = 'Checking…';
     try {
       const body = new URLSearchParams(new FormData(e.target));
@@ -101,8 +105,31 @@
       window.openPlan();
     } catch (x) {
       m.textContent = "We couldn't reach the server. Please try again.";
+    } finally {
+      submit.disabled = false;
     }
   };
   document.querySelectorAll('.oa').forEach((b) => (b.onclick = open));
+  const del = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Delete account', className: $('#out').className });
+  del.onclick = async () => {
+    if (!session || !confirm('Permanently delete your account and registration details?')) return;
+    const r = await fetch('/api/session?account=1', { method: 'DELETE' });
+    if (r.ok) $('#out').onclick();
+    else alert('Could not delete the account. Please try again.');
+  };
+  $('#out').after(del);
+  const del = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Delete account', className: $('#out').className });
+  del.onclick = async () => {
+    if (!session || !confirm('Permanently delete your account and registration details?')) return;
+    const r = await fetch('/api/session?account=1', { method: 'DELETE' });
+    if (r.ok) $('#out').onclick();
+    else alert('Could not delete the account. Please try again.');
+  };
+  $('#out').after(del);
   label();
+  // The server decides whether a saved login is still valid.
+  if (session)
+    fetch('/api/session')
+      .then((r) => { if (r.status === 401) $('#out').onclick(); })
+      .catch(() => {});
 })();

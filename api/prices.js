@@ -1,5 +1,8 @@
 // Live shop prices through Google Shopping (SerpApi). Needs SERPAPI_KEY.
+import { guard } from './_lib/guard.js';
+
 export default async function handler(req, res) {
+  if (!guard(req, res, { methods: ['GET'], limit: 10 })) return;
   const q = String(req.query.q || '').trim().slice(0, 80);
   if (!q || !process.env.SERPAPI_KEY) return res.status(q ? 503 : 400).json({ items: [] });
   try {

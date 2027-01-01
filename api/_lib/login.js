@@ -1,3 +1,4 @@
+import { startSession } from './session.js';
 import { passwordMatches } from './password.js';
 
 // Five wrong tries lock the account for 15 minutes.
@@ -28,6 +29,7 @@ export default async function login(sql, body, res) {
 
   await sql`update registrations set fails = 0, locked_until = null where id = ${account.id}`;
 
+  await startSession(sql, res, email);
   const { email: _email, consent, action, ...profile } = account.answers;
   res.json({ ok: true, email, profile });
 }

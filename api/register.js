@@ -1,11 +1,22 @@
 import { database } from './_lib/database.js';
 import { sendConfirmation } from './_lib/mail.js';
+import { guard } from './_lib/guard.js';
 import login from './_lib/login.js';
 
 const EMAIL_PATTERN = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
 
 export default async function handler(req, res) {
-  if (req.method !== 'POST') return res.status(405).json({ ok: false });
+  if (!guard(req, res, { methods: ['POST'], limit: 10 })) return;
+  try {
+    return await run(req, res);
+  } catch (e) {
+    console.error('register failed', e.code || e.name);
+    return res.status(500).json({ ok: false });
+  }
+}
+
+async function run(req, res) {
+  if (!req.body || typeof req.body !== 'object') return res.status(400).json({ ok: false });
   if (req.body.action === 'login') return login(database(), req.body, res);
 
   const answers = { ...req.body };
