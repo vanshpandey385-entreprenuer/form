@@ -6,9 +6,9 @@
   --line: #1e4d46;
   --text: #ecfffb;
   --muted: #9fd0c7;
-  --teal: #2dd4bf;
-  --deep: #0d9488;
-  --mint: #99f6e4;
+  --teal: #d4ff3f;
+  --deep: #a8cc25;
+  --mint: #d4ff3f;
   --ink: #02201c;
   color-scheme: dark;
   box-sizing: border-box;
@@ -71,7 +71,7 @@ h3 {
   border: 1px solid #2a7d72;
   border-radius: 26px;
   padding: 28px;
-  box-shadow: 0 18px 50px -20px #14b8a6;
+  box-shadow: 0 18px 50px -20px #a8cc25;
 }
 .hero h2 {
   font-size: clamp(30px, 6vw, 48px);
@@ -610,18 +610,18 @@ h3 {
 }
 #fig polyline {
   fill: none;
-  stroke: #2dd4bf;
+  stroke: #d4ff3f;
   stroke-width: 5;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 #fH {
   fill: #0f2b27;
-  stroke: #2dd4bf;
+  stroke: #d4ff3f;
   stroke-width: 5;
 }
 #fD {
-  fill: #99f6e4;
+  fill: #d4ff3f;
 }
 .gname {
   font-size: 26px;
@@ -691,9 +691,9 @@ h3 {
   --line: #1c3234;
   --text: #eefcfa;
   --muted: #9dbfbb;
-  --teal: #5eead4;
-  --deep: #14b8a6;
-  --mint: #a7f3e6;
+  --teal: #d4ff3f;
+  --deep: #a8cc25;
+  --mint: #d4ff3f;
   --ink: #03211d;
 }
 body {
@@ -724,7 +724,7 @@ body {
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #5eead4, #0f766e);
+  background: linear-gradient(135deg, #d4ff3f, #0f766e);
   color: var(--ink);
   display: grid;
   place-items: center;
@@ -1080,7 +1080,7 @@ body[data-tab='prog'] aside .panel {
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #5eead4, #0f766e);
+  background: linear-gradient(135deg, #d4ff3f, #0f766e);
   color: var(--ink);
   display: grid;
   place-items: center;
@@ -1227,7 +1227,7 @@ a.btn {
   }
 }
 body {
-  --ac: #5eead4;
+  --ac: #d4ff3f;
   font-size: 17px;
   background: radial-gradient(
       800px 480px at 90% -5%,
@@ -1272,7 +1272,7 @@ body[data-tab='prof'] {
 }
 .btn.p,
 .fab {
-  background: linear-gradient(135deg, #5eead4, #38bdf8);
+  background: linear-gradient(135deg, #d4ff3f, #38bdf8);
   border-color: transparent;
   color: #03211d;
 }
@@ -1376,11 +1376,11 @@ body[data-tab='prof'] {
   color: #93c5fd;
 }
 .tg div {
-  border-top: 4px solid var(--c, #5eead4);
+  border-top: 4px solid var(--c, #d4ff3f);
   padding: 14px 16px;
 }
 .tg div b {
-  color: var(--c, #5eead4);
+  color: var(--c, #d4ff3f);
   font-size: 26px;
 }
 .tg div span {
@@ -1390,7 +1390,7 @@ body[data-tab='prof'] {
   --c: #fbbf24;
 }
 .tg div:nth-child(2) {
-  --c: #5eead4;
+  --c: #d4ff3f;
 }
 .tg div:nth-child(3) {
   --c: #60a5fa;
@@ -1415,7 +1415,7 @@ body[data-tab='prof'] {
   font-size: 13px;
 }
 .day.active {
-  background: linear-gradient(135deg, #5eead4, #60a5fa);
+  background: linear-gradient(135deg, #d4ff3f, #60a5fa);
   border-color: transparent;
   color: #03211d;
 }
@@ -1436,10 +1436,10 @@ body[data-tab='prof'] {
   padding: 8px 14px;
 }
 .card {
-  border-left: 4px solid var(--c, #5eead4);
+  border-left: 4px solid var(--c, #d4ff3f);
 }
 .card:nth-child(5n + 1) {
-  --c: #5eead4;
+  --c: #d4ff3f;
 }
 .card:nth-child(5n + 2) {
   --c: #60a5fa;
@@ -1513,11 +1513,11 @@ body[data-tab='prof'] {
   color: #1a0a05;
 }
 .info div {
-  border-left: 4px solid var(--c, #5eead4);
+  border-left: 4px solid var(--c, #d4ff3f);
   padding: 12px 14px;
 }
 .info div:nth-child(4n + 1) {
-  --c: #5eead4;
+  --c: #d4ff3f;
 }
 .info div:nth-child(4n + 2) {
   --c: #60a5fa;
@@ -1563,7 +1563,7 @@ body[data-tab='prof'] {
   color: var(--ac);
 }
 .gbar i {
-  background: linear-gradient(90deg, #5eead4, #60a5fa, #a78bfa);
+  background: linear-gradient(90deg, #d4ff3f, #60a5fa, #a78bfa);
 }
 .gname {
   font-size: 32px;

@@ -11,230 +11,6 @@
       (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c],
     );
 
-  /* background: a gym floor seen from above, drawn here so it works offline */
-  const cv = el('<canvas id="forest" aria-hidden="true"></canvas>');
-  document.body.prepend(cv);
-  function forest() {
-    const W = innerWidth,
-      H = Math.max(innerHeight, screen.height || 0),
-      r = Math.min(devicePixelRatio || 1, 1.5),
-      light = document.body.dataset.theme === 'light';
-    cv.width = W * r;
-    cv.height = H * r;
-    cv.style.height = H + 'px';
-    const g = cv.getContext('2d');
-    g.scale(r, r);
-    let seed = 7;
-    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    g.fillStyle = light ? '#d6d6d8' : '#131315';
-    g.fillRect(0, 0, W, H);
-    for (let i = 0; i < (W * H) / 90; i++) {
-      g.fillStyle =
-        rnd() < 0.5
-          ? light
-            ? 'rgba(255,255,255,.55)'
-            : 'rgba(255,255,255,.07)'
-          : 'rgba(0,0,0,' + (light ? 0.09 : 0.35) + ')';
-      g.fillRect(rnd() * W, rnd() * H, 1.6, 1.6);
-    }
-    g.strokeStyle = light ? 'rgba(0,0,0,.09)' : 'rgba(0,0,0,.55)';
-    g.lineWidth = 2;
-    g.beginPath();
-    for (let x = 0; x < W; x += 240) {
-      g.moveTo(x, 0);
-      g.lineTo(x, H);
-    }
-    for (let y = 0; y < H; y += 240) {
-      g.moveTo(0, y);
-      g.lineTo(W, y);
-    }
-    g.stroke();
-    const steel = (x0, y0, x1, y1) => {
-      const s = g.createLinearGradient(x0, y0, x1, y1);
-      [
-        [0, '#3a3b3f'],
-        [0.35, '#d9dadd'],
-        [0.55, '#8b8d93'],
-        [1, '#2b2c30'],
-      ].forEach((c) => s.addColorStop(c[0], c[1]));
-      return s;
-    };
-    const iron = (y0, y1) => {
-      const s = g.createLinearGradient(0, y0, 0, y1);
-      [
-        [0, '#26272b'],
-        [0.3, '#74767d'],
-        [0.55, '#3b3c41'],
-        [1, '#151619'],
-      ].forEach((c) => s.addColorStop(c[0], c[1]));
-      return s;
-    };
-    const shadow = () => {
-      g.shadowColor = 'rgba(0,0,0,' + (light ? 0.35 : 0.75) + ')';
-      g.shadowBlur = 22 * r;
-      g.shadowOffsetX = 10 * r;
-      g.shadowOffsetY = 16 * r;
-    };
-    const box = (x, y, w, h, rad, fill) => {
-      g.fillStyle = fill;
-      g.beginPath();
-      g.roundRect ? g.roundRect(x, y, w, h, rad) : g.rect(x, y, w, h);
-      g.fill();
-    };
-    const flat = () => {
-      g.shadowColor = 'transparent';
-    };
-    const disc = (x, y, R, fill) => {
-      g.fillStyle = fill;
-      g.beginPath();
-      g.arc(x, y, R, 0, 7);
-      g.fill();
-    };
-    const ring = (x, y, R, w, col) => {
-      g.strokeStyle = col;
-      g.lineWidth = w;
-      g.beginPath();
-      g.arc(x, y, R, 0, 7);
-      g.stroke();
-    };
-    const dumbbell = () => {
-      shadow();
-      box(-62, -8, 124, 16, 6, steel(0, -8, 0, 8));
-      [-1, 1].forEach((d) =>
-        [
-          [34, 58, 16],
-          [52, 76, 18],
-          [72, 54, 12],
-        ].forEach(([at, h, w]) => {
-          box(d * at - w / 2, -h / 2, w, h, 6, iron(-h / 2, h / 2));
-          flat();
-        }),
-      );
-      g.strokeStyle = 'rgba(0,0,0,.45)';
-      g.lineWidth = 1;
-      g.beginPath();
-      for (let x = -22; x <= 22; x += 4) {
-        g.moveTo(x, -7);
-        g.lineTo(x + 3, 7);
-      }
-      g.stroke();
-    };
-    const plate = (R, kg) => {
-      shadow();
-      const s = g.createRadialGradient(-R * 0.4, -R * 0.4, R * 0.1, 0, 0, R * 1.1);
-      s.addColorStop(0, '#66686e');
-      s.addColorStop(1, '#1b1c1f');
-      disc(0, 0, R, s);
-      flat();
-      ring(0, 0, R - 3, 3, 'rgba(255,255,255,.2)');
-      ring(0, 0, R * 0.72, 2, 'rgba(0,0,0,.6)');
-      ring(0, 0, R * 0.72 - 2, 1, 'rgba(255,255,255,.18)');
-      disc(0, 0, R * 0.24, steel(-R * 0.24, -R * 0.24, R * 0.24, R * 0.24));
-      disc(0, 0, R * 0.11, '#0b0b0d');
-      g.fillStyle = 'rgba(255,255,255,.55)';
-      g.font = '700 ' + R * 0.2 + 'px Inter,sans-serif';
-      g.textAlign = 'center';
-      g.textBaseline = 'middle';
-      g.fillText(kg + ' KG', 0, -R * 0.48);
-      g.fillText(kg + ' KG', 0, R * 0.48);
-    };
-    const barbell = () => {
-      shadow();
-      box(-185, -5, 370, 10, 5, steel(0, -5, 0, 5));
-      [-1, 1].forEach((d) => {
-        [
-          [118, 104, 16],
-          [136, 92, 14],
-          [152, 72, 12],
-        ].forEach(([at, h, w]) => {
-          box(d * at - w / 2, -h / 2, w, h, 5, iron(-h / 2, h / 2));
-          flat();
-        });
-        box(d * 106 - 4, -13, 8, 26, 3, steel(0, -13, 0, 13));
-        box(d * 173 - 16, -8, 32, 16, 4, steel(0, -8, 0, 8));
-      });
-    };
-    const kettlebell = () => {
-      shadow();
-      g.strokeStyle = '#54565c';
-      g.lineWidth = 15;
-      g.lineCap = 'round';
-      g.beginPath();
-      g.moveTo(-28, -8);
-      g.bezierCurveTo(-44, -72, 44, -72, 28, -8);
-      g.stroke();
-      const s = g.createRadialGradient(-16, -2, 4, 0, 16, 54);
-      s.addColorStop(0, '#7b7d84');
-      s.addColorStop(0.5, '#34353a');
-      s.addColorStop(1, '#121316');
-      disc(0, 16, 46, s);
-      flat();
-      ring(0, 16, 24, 1.5, 'rgba(255,255,255,.16)');
-    };
-    const rope = () => {
-      g.lineCap = 'round';
-      shadow();
-      g.strokeStyle = light ? '#3c3d42' : '#5a5c63';
-      g.lineWidth = 5;
-      g.beginPath();
-      g.moveTo(-70, 40);
-      g.bezierCurveTo(-150, -90, 30, -100, 20, -10);
-      g.bezierCurveTo(10, 70, 150, 70, 90, -30);
-      g.stroke();
-      [
-        [-70, 40, 0.9],
-        [90, -30, -2.1],
-      ].forEach(([x, y, a]) => {
-        g.save();
-        g.translate(x, y);
-        g.rotate(a);
-        box(0, -8, 54, 16, 7, iron(-8, 8));
-        g.restore();
-      });
-    };
-    const kit = [
-      dumbbell,
-      () => plate(58, 10),
-      barbell,
-      kettlebell,
-      dumbbell,
-      () => plate(42, 3),
-      rope,
-      () => plate(36, 2),
-      dumbbell,
-      kettlebell,
-    ];
-    const step = W < 700 ? 170 : 250;
-    let n = 0;
-    for (let row = 0, y = 70; y < H + 80; y += step * 0.82, row++)
-      for (let x = row % 2 ? step * 0.55 : 30; x < W + 80; x += step) {
-        g.save();
-        g.translate(x + (rnd() - 0.5) * step * 0.22, y + (rnd() - 0.5) * step * 0.2);
-        g.rotate((rnd() - 0.5) * 2.2);
-        const s = (W < 700 ? 0.62 : 0.82) + rnd() * 0.16;
-        g.scale(s, s);
-        kit[(n++ * 3 + row) % kit.length]();
-        g.restore();
-      }
-    const sh = g.createLinearGradient(0, 0, 0, H);
-    sh.addColorStop(0, light ? 'rgba(222,222,224,.3)' : 'rgba(10,10,12,.22)');
-    sh.addColorStop(1, light ? 'rgba(222,222,224,.65)' : 'rgba(10,10,12,.66)');
-    g.fillStyle = sh;
-    g.fillRect(0, 0, W, H);
-  }
-  let rt,
-    lw = innerWidth,
-    lt = document.body.dataset.theme;
-  addEventListener('resize', () => {
-    clearTimeout(rt);
-    rt = setTimeout(() => {
-      if (innerWidth !== lw) {
-        lw = innerWidth;
-        forest();
-      }
-    }, 200);
-  });
-
   /* header: brand, exercise search, profile chip */
   const top = document.querySelector('.top'),
     gr = top.querySelector('.gr'),
@@ -245,7 +21,7 @@
     ),
   );
   const find = el(
-    '<div class="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search exercises..." aria-label="Search exercises"><div id="hits"></div></div>',
+    '<div class="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search exercises or products..." aria-label="Search exercises"><div id="hits"></div></div>',
   );
   top.insertBefore(find, date);
   date.append(gr);
@@ -285,6 +61,13 @@
       hits.append(b);
     });
     if (!out.length) hits.innerHTML = '<p>No exercise matches that.</p>';
+    const shop = el('<button type="button"><span>Compare prices: ' + esc(q.value) + '</span></button>');
+    shop.onclick = () => {
+      hits.innerHTML = '';
+      window.findPrices(q.value);
+      q.value = '';
+    };
+    hits.append(shop);
   };
   q.onkeydown = (e) => {
     if (e.key === 'Enter') {
@@ -708,13 +491,6 @@
     prev();
     draw();
   };
-  new MutationObserver(() => {
-    const t = document.body.dataset.theme;
-    if (t !== lt) {
-      lt = t;
-      forest();
-    }
-  }).observe(document.body, { attributes: true, attributeFilter: ['data-theme'] });
   let was = document.body.dataset.tab;
   new MutationObserver(() => {
     const t = document.body.dataset.tab;
@@ -726,7 +502,6 @@
       }
     }
   }).observe(document.body, { attributes: true, attributeFilter: ['data-tab'] });
-  forest();
   draw();
   if (document.body.dataset.tab === 'home') enter();
 })();

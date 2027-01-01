@@ -5,12 +5,12 @@ function tab(t) {
   document.body.dataset.tab = t;
   document.querySelectorAll('.nb').forEach((b) => b.classList.toggle('on', b.dataset.t === t));
   try {
-    const h = { home: 'home', work: 'workouts', prog: 'progress', prof: 'profile' }[t];
+    const h = { home: 'home', work: 'workouts', prog: 'progress', prof: 'profile', body: 'body', ward: 'wardrobe' }[t];
     parent.setPlanRoute?.(h);
   } catch (e) {}
   window.scrollTo(0, 0);
 }
-const HM = { home: 'home', workouts: 'work', progress: 'prog', profile: 'prof' };
+const HM = { home: 'home', workouts: 'work', progress: 'prog', profile: 'prof', body: 'body', wardrobe: 'ward' };
 window.showTab = (name) => {
   const t = HM[name];
   if (t && document.body.dataset.tab !== t) tab(t);
@@ -229,7 +229,7 @@ if (W) {
   const goals = { 'Lose fat': 'Lose fat and tone', Recomposition: 'Recomposition (slow, both)' };
   S.prof = {
     age: '—',
-    sex: '—',
+    sex: W.gender || '—',
     h: W.height,
     w: W.weight,
     wa: '',

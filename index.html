@@ -299,6 +299,13 @@
             ><label
               >Height (cm)<input name="height" required type="number" min="100" max="250" /></label
             ><label
+              >Gender<select name="gender" required>
+                <option value="">Choose one</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select></label
+            ><label
               >Diet<select name="diet" required>
                 <option value="">Choose one</option>
                 <option>Vegetarian</option>
@@ -455,7 +462,7 @@
         <details>
           <summary>Privacy</summary>
           <p>
-            The registration form collects your name, email, body details, diet, workout and
+            The registration form collects your name, email, gender, body details, diet, workout and
             equipment, sleep, focus, training days, goal and any injury to set up your account and
             email you.
           </p>
@@ -476,7 +483,7 @@
         <b>FORM</b><button id="back" type="button">Website</button
         ><button id="out" type="button">Log out</button>
       </div>
-      <iframe id="fr" title="FORM app"></iframe>
+      <iframe id="fr" title="FORM app" allow="camera"></iframe>
     </div>
     <link rel="stylesheet" href="/styles/plan-overlay.css" />
     <script src="/scripts/plan-session.js"></script>

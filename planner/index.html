@@ -6,7 +6,7 @@
     <meta name="color-scheme" content="dark light" />
     <title>Home Gym Dashboard v2.0</title>
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=Sora:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/planner/styles/base.css" />
@@ -26,7 +26,7 @@
       ><button class="nb" data-t="prog">
         <svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2" /></svg
         ><span>Progress</span></button
-      ><button class="nb" data-t="prof">
+      ><button class="nb" data-t="body"><svg viewBox="0 0 24 24"><path d="M12 3a2 2 0 100 4 2 2 0 000-4zM5 9h14M12 9v6M12 15l-3 6M12 15l3 6"/></svg><span>My body</span></button><button class="nb" data-t="ward"><svg viewBox="0 0 24 24"><path d="M12 8V6a2 2 0 10-2-2M12 8L3 16h18z"/></svg><span>Wardrobe</span></button><button class="nb" data-t="prof">
         <svg viewBox="0 0 24 24">
           <circle cx="12" cy="8" r="4" />
           <path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></svg
@@ -75,8 +75,8 @@
             <circle cx="66" cy="66" r="55" fill="none" stroke="#0d3a35" stroke-width="12" />
             <defs>
               <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#7ff0dc" />
-                <stop offset="1" stop-color="#818cf8" />
+                <stop offset="0" stop-color="#d4ff3f" />
+                <stop offset="1" stop-color="#d4ff3f" />
               </linearGradient>
             </defs>
             <circle
@@ -85,7 +85,7 @@
               cy="66"
               r="55"
               fill="none"
-              stroke="#5eead4"
+              stroke="#d4ff3f"
               stroke-width="12"
               stroke-linecap="round"
               stroke-dasharray="345.6"
@@ -104,6 +104,9 @@
       <section class="panel t-prog" id="hist"></section>
       <section class="panel t-home" id="nut"></section>
       <section class="t-prof" id="profile"><div id="pf"></div></section>
+      <section class="panel t-prog" id="parts"></section>
+      <section class="t-body" id="bodyTab"></section>
+      <section class="t-ward" id="wardTab"></section>
       <div class="grid">
         <main class="t-work">
           <section class="panel">
@@ -235,5 +238,7 @@
     <link rel="stylesheet" href="/planner/styles/desktop.css" id="pc" />
     <script src="/planner/scripts/version-badge.js"></script>
     <script src="/planner/scripts/profile-name.js"></script>
+    <link rel="stylesheet" href="/planner/styles/match.css" />
+    <script src="/planner/scripts/closet.js"></script>
   </body>
 </html>
