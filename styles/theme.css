@@ -767,20 +767,6 @@ fieldset input:focus-visible + span {
 .banner {
   min-height: 300px;
 }
-.stage .ghost-w {
-  left: 0;
-  right: 0;
-  top: 24px;
-  margin-top: 0;
-  font-size: min(13vw, 17vh, 200px);
-}
-.stage {
-  padding-top: min(20vh, 210px) !important;
-  padding-bottom: 24px !important;
-}
-.stage h1 {
-  font-size: min(17vw, 27vh, 280px) !important;
-}
 section:not(.banner):not(.hero) > .ghost-w {
   top: 24px;
   margin-top: 0;
@@ -832,5 +818,40 @@ section:not(.banner):not(.hero) > .ghost-w {
   background: linear-gradient(#11111380, #1111134d 55%, #111113) !important;
 }
 
-.hero h1.tag{font-size:clamp(46px,9vw,120px);line-height:1}
-.hero h1.tag{white-space:normal!important;translate:none!important;transform:none!important;text-wrap:balance;max-width:100%}.hero h1.tag span,.hero h1.tag em{display:block;white-space:normal}
+
+/* Home hero: everything stacks in order, sized to fit one screen */
+.hero.stage {
+  min-height: calc(100svh - 70px);
+  padding-top: 24px;
+  padding-bottom: 32px;
+}
+.stage .ghost-w {
+  position: relative !important;
+  inset: auto;
+  margin: 0 0 8px;
+  font-size: clamp(48px, min(11vw, 11vh), 120px);
+  line-height: 1.1;
+  opacity: 1;
+}
+.stage .eyebrow {
+  margin-bottom: 16px;
+}
+.stage h1.tag {
+  font-size: clamp(44px, min(11vw, 13vh), 140px);
+  line-height: 1.08;
+  white-space: normal;
+  margin: 0;
+}
+.stage h1.tag span,
+.stage h1.tag em {
+  display: block;
+}
+.stage p {
+  margin: 8px auto 0 !important;
+}
+.stage h1.tag + p {
+  margin-top: 16px !important;
+}
+.stage .row {
+  margin-top: 20px;
+}
