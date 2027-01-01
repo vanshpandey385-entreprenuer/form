@@ -1,6 +1,17 @@
 import { startSession } from './session.js';
 import { passwordMatches } from './password.js';
 
+// Adds anything an older database is missing (safe to run again).
+let ready = false;
+async function ensureSchema(sql) {
+  if (ready) return;
+  await sql`alter table registrations add column if not exists password_hash text`;
+  await sql`alter table registrations add column if not exists fails int not null default 0`;
+  await sql`alter table registrations add column if not exists locked_until timestamptz`;
+  await sql`create table if not exists sessions (token_hash text primary key, email text not null, expires_at timestamptz not null)`;
+  ready = true;
+}
+
 // Five wrong tries lock the account for 15 minutes.
 async function recordFailure(sql, id) {
   await sql`update registrations set
@@ -14,6 +25,8 @@ export default async function login(sql, body, res) {
     .trim()
     .toLowerCase();
   const password = String(body.password || '').slice(0, 100);
+
+  await ensureSchema(sql);
 
   const [account] = await sql`select id, answers, password_hash, locked_until > now() as locked
     from registrations where email = ${email} and password_hash is not null

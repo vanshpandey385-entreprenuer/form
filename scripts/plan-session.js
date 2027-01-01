@@ -92,7 +92,16 @@
     try {
       const body = new URLSearchParams(new FormData(e.target));
       body.set('action', 'login');
-      const r = await (await fetch(ENDPOINT, { method: 'POST', body })).json();
+      const response = await fetch(ENDPOINT, { method: 'POST', body });
+      if (response.status === 429) {
+        m.textContent = 'Too many tries. Wait a minute, then try again.';
+        return;
+      }
+      if (!response.ok) {
+        m.textContent = 'The server had a problem (error ' + response.status + '). Your password was not checked.';
+        return;
+      }
+      const r = await response.json();
       if (!r.ok) {
         m.textContent = r.wait ? 'Too many tries. Wait 15 minutes.' : 'Wrong email or password.';
         return;
