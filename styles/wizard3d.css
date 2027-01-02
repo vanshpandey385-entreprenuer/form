@@ -12,3 +12,20 @@
 .wz-range{width:100%;accent-color:#2f7bff;margin-top:24px}
 .wz .wz-text{padding:14px;border-radius:10px;border:1px solid #333;background:#16171b;color:#fff;font:inherit}
 .wz-err{color:#ff7b72;margin:0;min-height:1.2em}
+.wz{--c:#2f6bff;--d:#15306e}.wz:has(button[aria-pressed=true] .fem){--c:#d63a8e}
+.wz.full{position:fixed;inset:0;z-index:9999;max-width:none;border-radius:0;overflow:auto;padding:20px max(20px,calc(50% - 230px))}
+.mf{width:100%;height:340px}.mf .body path{fill:#666a72;stroke:#24262b;stroke-width:1.2;stroke-linejoin:round}.mf .hd{fill:#33363c}.mf .hr{fill:#151518}
+.mf .glow{fill:var(--c);opacity:0;filter:blur(6px)}.mf .dot{fill:#ff4d57;display:none}
+.mf .up{transform-origin:62px 94px;transform:rotate(16deg)}.mf .lo{transform-origin:55px 160px}
+.wz .two button{position:relative;overflow:hidden;padding:12px 4px;border-radius:18px;border-width:2px}
+.wz .two button[aria-pressed=true]{border-color:var(--c);background:linear-gradient(var(--c),var(--c)) bottom/100% 100% no-repeat #111;background-color:#0f1a33;animation:fill .7s ease both}
+@keyframes fill{from{background-size:100% 0}to{background-size:100% 100%}}
+.wz .two button[aria-pressed=true]::after{content:"✓";position:absolute;top:10px;right:10px;width:26px;height:26px;line-height:26px;border-radius:50%;background:#fff;color:#000}
+.wz button[aria-pressed=true] .mf .body path{fill:#eef2ff;stroke:var(--d)}.wz button[aria-pressed=true] .mf .hd{fill:var(--d)}
+.wz button[aria-pressed=true] .mf .glow{opacity:.8}
+.wz button[aria-pressed=true] .up{animation:up .9s .2s cubic-bezier(.3,1.4,.5,1) both}
+.wz button[aria-pressed=true] .lo{animation:lo .9s .35s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes up{from{transform:rotate(16deg)}to{transform:rotate(96deg)}}@keyframes lo{from{transform:rotate(0)}to{transform:rotate(108deg)}}
+.wz-body{animation:none}.wz h3{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateX(20px)}}
+@media(prefers-reduced-motion:reduce){.wz *{animation-duration:.01s!important}}
+.mf.fem .body,.mf.fem .hr,.mf.fem .hd{transform:scaleX(.9);transform-origin:100px 0}

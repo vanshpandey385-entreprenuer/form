@@ -15,25 +15,27 @@
   const el = (h) => { const d = document.createElement('div'); d.innerHTML = h; return d.firstChild; };
   const set = (x, v) => { x.value = v; x.dispatchEvent(new Event('change', { bubbles: true })); };
   const live = () => STEPS[i][1].map(F).filter((x) => x && !x.disabled);
+  const mark = () => body.querySelectorAll('.dot').forEach((d) => (d.style.display = d.dataset.j === F('injury').value ? 'block' : 'none'));
   function draw() {
+    if (!F('gender').value) set(F('gender'), 'Male');
     const [title, names] = STEPS[i];
     $('h3').textContent = title; $('.wz-err').textContent = '';
     $('.wz-bar i').style.width = ((i + 1) / STEPS.length) * 100 + '%';
     $('.wz-back').style.visibility = i ? 'visible' : 'hidden';
     $('.wz-next').textContent = i === STEPS.length - 1 ? 'Create my plan' : 'Continue';
     body.textContent = '';
-    if (names[0] === 'injury') body.append(el(`<div class="f3d wz-fig" data-sex="${F('gender').value}"></div>`));
+    if (names[0] === 'injury') body.append(el('<div>' + muscle(F('gender').value) + '</div>'));
     live().forEach((x) => {
       const n = x.name;
       if (x.tagName === 'SELECT') {
         const g = el(`<div class="wz-opts ${n === 'gender' ? 'two' : n === 'injury' ? 'chips' : ''}"></div>`);
         if (names.length > 1) body.append(el(`<small>${n.replace('_', ' ')}</small>`));
         [...x.options].filter((o) => o.value).forEach((o) => {
-          const b = el(`<button type="button" aria-pressed="${x.value === o.value}">${n === 'gender' && o.value !== 'Other' ? `<div class="f3d" data-sex="${o.value}"></div>` : ''}<span></span></button>`);
+          const b = el(`<button type="button" aria-pressed="${x.value === o.value}">${n === 'gender' && o.value !== 'Other' ? muscle(o.value) : ''}<span></span></button>`);
           b.querySelector('span').textContent = o.text;
           b.onclick = () => { set(x, o.value);
             if (names.length > 1) return draw();
-            g.querySelectorAll('button').forEach((c) => c.setAttribute('aria-pressed', c === b)); };
+            g.querySelectorAll('button').forEach((c) => c.setAttribute('aria-pressed', c === b)); mark(); };
           g.append(b);
         });
         body.append(g);
@@ -51,6 +53,7 @@
         a.value = x.value; a.oninput = () => (x.value = a.value); body.append(a);
       }
     });
+    mark();
     const ok = f.querySelector('input[type=checkbox][required]');
     if (i === STEPS.length - 1 && ok) {
       const c = el('<label class="wz-ok"><input type="checkbox"> <span></span></label>');
@@ -64,5 +67,10 @@
     if (bad || (i === STEPS.length - 1 && ok && !ok.checked)) return ($('.wz-err').textContent = bad ? 'Please fill in a valid ' + bad.name.replace('_', ' ') + '.' : 'Please tick the box to continue.');
     if (i < STEPS.length - 1) { i++; draw(); } else f.requestSubmit();
   };
+  /* full screen while on the register page */
+  const x = el('<button type="button" aria-label="Close">×</button>');
+  x.onclick = () => window.navigate?.('/');
+  $('.wz-top').append(x);
+  setInterval(() => { const on = location.pathname === '/register'; W.classList.toggle('full', on); x.hidden = !on; }, 250);
   draw();
 })();
