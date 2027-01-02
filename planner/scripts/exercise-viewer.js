@@ -71,6 +71,10 @@ function side() {
   clearTimeout(vt);
   vp.textContent = '';
   if (!on) return;
+  const fig = document.createElement('div');
+  fig.className = 'f3d';
+  fig.dataset.ex = it[0];
+  vp.appendChild(fig);
   const h = document.createElement('h3');
   h.textContent = it[0] + ' form video';
   vp.appendChild(h);

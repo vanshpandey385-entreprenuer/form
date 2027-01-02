@@ -119,48 +119,7 @@
         ? 1
         : 0;
   function figure(it) {
-    const z = POSES[pat(it[0])],
-      P0 = z.map((a) => (a.length < 18 ? a.concat(a.slice(10, 14)) : a));
-    const pts = (a, ix) => ix.map((i) => a[i] + ',' + a[i + 1]).join(' '),
-      move = !matchMedia('(prefers-reduced-motion: reduce)').matches && !cfg().still;
-    const an = (n, v0, v1) =>
-      move
-        ? '<animate attributeName="' +
-          n +
-          '" values="' +
-          v0 +
-          ';' +
-          v1 +
-          ';' +
-          v0 +
-          '" dur="3.2s" repeatCount="indefinite"/>'
-        : '';
-    return (
-      '<svg viewBox="0 0 240 150" aria-hidden="true">' +
-      [
-        [0, 2, 4],
-        [2, 6, 8],
-        [4, 10, 12],
-        [4, 14, 16],
-      ]
-        .map(
-          (ix) =>
-            '<polyline points="' +
-            pts(P0[0], ix) +
-            '">' +
-            an('points', pts(P0[0], ix), pts(P0[1], ix)) +
-            '</polyline>',
-        )
-        .join('') +
-      '<circle class="hd9" r="9" cx="' +
-      P0[0][0] +
-      '" cy="' +
-      P0[0][1] +
-      '">' +
-      an('cx', P0[0][0], P0[1][0]) +
-      an('cy', P0[0][1], P0[1][1]) +
-      '</circle></svg>'
-    );
+    return '<div class="f3d" data-ex="' + it[0].replace(/[&"<>]/g, '') + '"></div>';
   }
   function count() {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
