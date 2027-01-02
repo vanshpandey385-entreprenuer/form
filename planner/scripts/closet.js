@@ -37,19 +37,9 @@
     return v > 2 && v < 70 ? +v.toFixed(1) : null;
   }
   function figure() {
-    const m = S.me, h = +m.h || 170, s = m.scan || {};
-    const fit = (v, d) => Math.min(0.36, Math.max(0.11, v || d));
-    const sw = 200 * fit(s.shoulder || (m.chest * 0.45) / h, 0.25), ww = 200 * fit(s.waist || (m.waist * 0.36) / h, 0.17), hw = 200 * fit(s.hip || (m.hip * 0.37) / h, 0.2);
-    const { all } = work(), op = (g) => (0.08 + Math.min(1, all[g] / 150) * 0.87).toFixed(2);
-    const e = (g, x, y, rx, ry) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" class="mus" opacity="${op(g)}"><title>${g}: ${all[g]} sets</title></ellipse>`;
-    const both = (g, dx, y, rx, ry) => e(g, 100 - dx, y, rx, ry) + e(g, 100 + dx, y, rx, ry);
-    const L = (d, w) => `<path d="${d}" class="limb" stroke-width="${w}"/>`;
-    return `<svg viewBox="0 0 200 330" class="fig" role="img" aria-label="Your body model, brighter areas have had more training">
-    <circle cx="100" cy="30" r="20" class="skin"/><path class="skin" d="M${100 - sw} 66Q100 48 ${100 + sw} 66L${100 + ww} 140L${100 + hw} 176L${100 - hw} 176L${100 - ww} 140Z"/>
-    ${L(`M${100 - sw + 4} 72L${88 - sw} 130L${84 - sw} 178`, 14)}${L(`M${96 + sw} 72L${112 + sw} 130L${116 + sw} 178`, 14)}
-    ${L(`M${100 - hw / 2} 170L${100 - hw / 2 - 3} 244L${100 - hw / 2 - 5} 314`, hw * 0.75)}${L(`M${100 + hw / 2} 170L${100 + hw / 2 + 3} 244L${100 + hw / 2 + 5} 314`, hw * 0.75)}
-    ${both('Shoulders', sw - 5, 70, 10, 9)}${both('Chest', sw / 2.4, 84, sw / 2.6, 11)}${both('Arms', sw + 4, 100, 6, 20)}${both('Back', sw * 0.62, 106, 5, 15)}
-    ${e('Core', 100, 128, ww * 0.55, 27)}${both('Glutes', hw / 2, 170, hw / 2.4, 10)}${both('Legs', hw / 2 + 2, 212, hw / 3.4, 32)}${both('Legs', hw / 2 + 4, 274, hw / 5, 22)}</svg>`;
+    const { all } = work();
+    const s = S.me.g === 'Female' ? 'female' : 'male';
+    return `<img src="/img/${s}.webp" alt="Your body model" style="display:block;margin:auto;max-width:100%;height:420px;object-fit:contain;border-radius:12px"><p class="note">Sets done: ${Object.entries(all).map(([g, n]) => `${g} ${n}`).join(', ')}</p>`;
   }
   const shrink = (src, w, h, max) => {
     const c = document.createElement('canvas'), k = Math.min(1, max / Math.max(w, h));
@@ -69,7 +59,7 @@
   function scanned() {
     S.me.scanned = ds(now);
     delete S.me.scan;
-    S.me.note = 'Photo taken. The model is shaped from your measurements.';
+    S.me.note = 'Photo taken.';
     save(); body();
   }
   async function camera() {
@@ -100,7 +90,7 @@
       <video id="cam" playsinline muted hidden></video><div class="actions"><button class="btn p" id="open">Open camera</button><button class="btn" id="snap" hidden>Capture in 5 seconds</button><label class="btn">Upload photo<input type="file" id="pic" accept="image/*" hidden></label></div>
       <p class="note" id="scanMsg">${esc(m.note || (m.scanned ? 'Last scan: ' + m.scanned : ''))}</p></div>
       <div class="panel"><h3>2. Your measurements (cm)</h3><div class="fields"><label>Gender<select id="m_g">${['Male', 'Female', 'Other'].map((o) => `<option${o === m.g ? ' selected' : ''}>${o}</option>`).join('')}</select></label>${field('h', 'Height')}${field('neck', 'Neck')}${field('chest', 'Chest')}${field('waist', 'Waist')}${field('hip', 'Hip')}</div><button class="btn p" id="saveMe">Save measurements</button></div>
-      <div class="panel"><h3>Your body model</h3><p class="note">Brighter muscles have had more training. The model is an illustration, not a medical scan.</p>${figure()}</div>
+      <div class="panel"><h3>Your body model</h3><p class="note">Training done per muscle group is listed below. The character is an illustration, not a medical scan.</p>${figure()}</div>
       <div class="panel"><h3>Your progress in words</h3><p><b>Body fat:</b> ${f ? `about ${f}% (tape measure estimate). ${change}.` : 'add height, neck, waist and hip to get an estimate.'}</p>
       <p><b>Muscle work:</b> ${total ? `${total} sets done. Most trained: ${best[0]}. Needs attention: ${best[best.length - 1]}.` : 'no exercises ticked yet. Finish a workout and this updates.'}</p><p class="note">Sets show training done. They do not measure kilos of muscle gained.</p>${bars()}</div>`;
     Q('open').onclick = camera;

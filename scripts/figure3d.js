@@ -40,6 +40,7 @@ const SHRUG = m('Mistake: shoulders creeping up to your ears.', (p) => ({ ...p, 
 const ARCH = m('Mistake: lower back arching off the floor.', (p) => ({ ...p, c: -18 }));
 const EX = {};
 const add = (name, keys, o = {}) => (EX[name.toLowerCase()] = { keys, ...o });
+add('idle', hold(S, ''));
 /* warm-up, cool-down */
 const jack = rep(W({ l: foot(.2) }), W({ a: D([.55,.85,0], [-.1,1,0], [-1,0,0]), l: foot(.75), P: [0,1.62,0] }), 'Jump out, arms overhead', 'Jump in, land softly', .45, .45).map((k) => [k[0], .45, .05, k[3]]);
 const circle = (t) => { const w = t * 5; return [W({ a: D([1,.28*Math.sin(w),.28*Math.cos(w)], [1,.28*Math.sin(w),.28*Math.cos(w)], [0,-1,0]) }), 'Small, controlled arm circles']; };
@@ -221,7 +222,7 @@ function build(sc, el, def) {
   const seg = (b, r0, r1, len, m) => mesh(new T.CylinderGeometry(r1, r0, len, 16), m, b, len / 2);
   const root = new T.Group(); sc.add(root);
   /* torso: one skinned mesh weighted over pelvis, spine and chest bones */
-  const tg = new T.CylinderGeometry(fem ? .35 : .45, fem ? .3 : .26, 1.08, 20, 14); tg.translate(0, .54, 0); geos.push(tg);
+  const tg = new T.CylinderGeometry(fem ? .4 : .45, fem ? .3 : .26, 1.08, 20, 14); tg.translate(0, .54, 0); geos.push(tg);
   const idx = [], wt = [], q = tg.attributes.position;
   for (let i = 0; i < q.count; i++) { const y = q.getY(i), a = T.MathUtils.smoothstep(y, .15, .5), b = T.MathUtils.smoothstep(y, .45, .85);
     idx.push(0, 1, 2, 0); wt.push(1 - a, a * (1 - b), a * b, 0); }
@@ -307,11 +308,13 @@ const pool = [];
 let last = null; /* the previous pose, so a new exercise blends from it */
 const css = document.createElement('style');
 css.textContent = '.f3d{position:relative}.f3d canvas{display:block}.f3d .bar{position:absolute;left:8px;top:8px;right:8px;display:flex;flex-wrap:wrap;gap:6px;z-index:1}.f3d .bar button{font:inherit;font-size:12px;min-height:30px;padding:4px 10px;border-radius:10px;border:1px solid #2f7bff77;background:#0b0f1ccc;color:#dbe6ff;cursor:pointer}.f3d .bar button[aria-pressed=true]{background:#2f7bff;color:#fff}.f3d .cue{position:absolute;left:10px;bottom:8px;max-width:68%;font-size:12px;color:#dbe6ff;text-shadow:0 1px 3px #000;pointer-events:none}';
+css.textContent += '.f3d[data-mini]{height:clamp(220px,calc(100vh - 380px),340px)}.f3d[data-mini]::after{content:none}';
 document.head.append(css);
 function mount(el) {
   let r = pool.pop(); while (r && r.getContext().isContextLost()) r = pool.pop();
   r = r || new T.WebGLRenderer({ antialias: true, alpha: true });
-  const def = find(el.dataset.ex);
+  /* mini = small figure inside the sign-up form: no controls, moves when its button is picked */
+  const mini = 'mini' in el.dataset, def = find(mini ? 'idle' : el.dataset.ex), wave = mini && find('biceps curl');
   r.setPixelRatio(Math.min(devicePixelRatio, 2));
   const c = r.domElement; el.append(c);
   const sc = new T.Scene(), cam = new T.PerspectiveCamera(36, 1, .1, 60);
@@ -322,28 +325,40 @@ function mount(el) {
   /* frame the whole movement so nothing leaves the view from any angle */
   const box = new T.Box3();
   const total = def.fn ? 6 : dur(def.keys);
+  if (wave) for (let i = 0; i < 12; i++) apply(o, state(wave, i * .4)[0], def, 0).forEach((p) => box.expandByPoint(p));
   for (let i = 0; i < 40; i++) apply(o, state(def, (total * i) / 40)[0], def, 0).forEach((p) => box.expandByPoint(p));
   const mid = box.getCenter(new T.Vector3()), rad = box.getSize(new T.Vector3()).length() / 2 + .35;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let yaw = def.db && box.max.y > 1.6 ? .45 : box.max.y - box.min.y < 2 ? 1.25 : .6, goal = yaw, pitch = .1, x0 = null, y0 = 0;
-  let paused = still, bad = false, t = 0, clock = 0, prev = 0, seen = false, vis = true, W_ = 0, H_ = 0, from = last, blend = 0, shown = last, dirty = true;
+  let paused = still, bad = false, t = 0, clock = 0, prev = 0, seen = false, vis = true, W_ = 0, H_ = 0, from = last, blend = 0, shown = last, dirty = true, picked = false;
+  if (mini) { from = null; yaw = goal = .25; }
   const bar = document.createElement('div'), cue = document.createElement('div'); bar.className = 'bar'; cue.className = 'cue';
   const btn = (text, fn) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = (e) => { e.stopPropagation(); fn(b); dirty = true; }; bar.append(b); return b; };
   [['Front', 0], ['Side', Math.PI / 2], ['Back', Math.PI]].forEach(([n, a]) => btn(n, () => (goal = a)));
   const pb = btn(paused ? 'Play' : 'Pause', () => { paused = !paused; pb.textContent = paused ? 'Play' : 'Pause'; });
   if (def.mis) btn('Common mistake', (b) => { bad = !bad; b.setAttribute('aria-pressed', bad); from = shown; blend = 0; });
-  el.append(bar, cue);
+  if (!mini) el.append(bar, cue);
+  else c.style.pointerEvents = 'none';
+  const marks = {};
+  if (mini) { const geo = new T.SphereGeometry(.15, 16, 12), m_ = new T.MeshBasicMaterial({ color: 0xff4d57, transparent: true, opacity: .85, depthTest: false }); o.geos.push(geo); o.mats.push(m_);
+    const put = (n, b, y = 0, z = 0) => { const s = new T.Mesh(geo, m_); s.position.set(0, y, z); s.visible = false; s.renderOrder = 2; b.add(s); (marks[n] = marks[n] || []).push(s); };
+    put('Neck', o.neck, .1); put('Back', o.spine, .1, -.25);
+    ['L', 'R'].forEach((k) => { const a = o.limb['a' + k], l = o.limb['l' + k]; put('Shoulder', a[0]); put('Elbow', a[1]); put('Wrist', a[2]); put('Hip', l[0]); put('Knee', l[1]); put('Ankle', l[2]); }); }
   c.style.touchAction = 'pan-y'; c.style.cursor = 'grab';
   c.onpointerdown = (e) => { x0 = e.clientX; y0 = e.clientY; c.setPointerCapture(e.pointerId); };
   c.onpointerup = c.onpointercancel = () => (x0 = null);
   c.onpointermove = (e) => { if (x0 === null) return; yaw = goal = yaw + (e.clientX - x0) / 90; pitch = Math.max(0, Math.min(.9, pitch + (e.clientY - y0) / 150)); x0 = e.clientX; y0 = e.clientY; dirty = true; };
   const io = new IntersectionObserver((e) => (vis = e[0].isIntersecting)); io.observe(el);
   const draw = (dt) => {
-    let [s, label] = state(def, still && paused ? total * .5 : t, bad, Math.sin(clock * 1.9) * .6);
+    const on = !!wave && !!el.closest('button[aria-pressed=true]');
+    if (on !== picked) { picked = on; from = shown; blend = 0; t = 0; }
+    for (const n in marks) marks[n].forEach((k) => (k.visible = el.dataset.hurt === n));
+    let [s, label] = state(on ? wave : def, still && paused ? total * .5 : t, bad, Math.sin(clock * 1.9) * .6);
     if (from && blend < 1) { blend = Math.min(1, blend + (still ? 1 : dt / .9)); s = mixState(from, s, ease(blend)); }
-    shown = last = s;
+    shown = s; if (!mini) last = s;
     apply(o, s, def, paused ? 0 : clock);
-    const dist = rad / Math.sin((cam.fov / 2) * R) / Math.min(1, cam.aspect);
+    const tn = Math.tan((cam.fov / 2) * R), sz = box.getSize(new T.Vector3());
+    const dist = mini ? Math.max(sz.y / 2, sz.x / 2 / cam.aspect) / tn * 1.15 + sz.z / 2 : rad / Math.sin((cam.fov / 2) * R) / Math.min(1, cam.aspect);
     cam.position.set(mid.x + Math.sin(yaw) * Math.cos(pitch) * dist, mid.y + Math.sin(pitch) * dist, mid.z + Math.cos(yaw) * Math.cos(pitch) * dist);
     cam.lookAt(mid); r.render(sc, cam);
     const text = def.none ? 'No animation for this exercise yet' : label;
