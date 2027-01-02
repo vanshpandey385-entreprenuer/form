@@ -213,7 +213,7 @@ function showStep() {
   $('gFill').style.width = (G.k / G.st.length) * 100 + '%';
   $('gProg').textContent =
     'Exercise ' + (w.j + 1) + ' of ' + G.L.length + ' · Set ' + w.s + ' of ' + w.n;
-  const fig = `<div class=stage><svg id=fig viewBox='0 0 240 150'><line class=fl x1=10 y1=134 x2=230 y2=134 /><polyline id=fT /><polyline id=fA /><polyline id=fL /><polyline id=fL2 /><circle id=fH r=9 /><circle id=fD r=6 /></svg></div>`;
+  const fig = `<div class=stage><div class=f3d data-ex="${it[0]}"></div></div>`;
   $('gBody').innerHTML = R
     ? `${fig}<h2 class=gname>Rest</h2><div class=gbig id=gC>${cfg().rest}</div><p class=gt>Next: <b>${it[0]}</b>, set ${w.s} of ${w.n}. ${repTxt(it)}, ${loadTxt(it)}.</p><div class=actions><button class='btn p' id=gSkip>Skip rest</button><button class=btn id=gMore>+10 sec</button></div>`
     : `${fig}<h2 class=gname>${it[0]}</h2><div class=gbig id=gC>${repTxt(it)}</div><div class=gload>${loadTxt(it)}</div><p class=gt>Tempo: ${P.tempo}</p><button class='btn p big' id=gDone>${secs(it) ? 'Skip timer' : 'Set done'}</button><a class=gl target=_blank rel=noopener href='${url(it[0])}'>Watch the form Short</a><a class=gl href='${spot()}'>Open Spotify for music</a>`;

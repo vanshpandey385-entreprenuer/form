@@ -74,7 +74,6 @@ function side() {
   const fig = document.createElement('div');
   fig.className = 'f3d';
   fig.dataset.ex = it[0];
-  fig.dataset.sex = S.me?.g === 'Female' ? 'Female' : 'Male';
   vp.appendChild(fig);
   const h = document.createElement('h3');
   h.textContent = it[0] + ' form video';

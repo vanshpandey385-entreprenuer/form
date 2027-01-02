@@ -49,7 +49,7 @@
     ${L(`M${100 - sw + 4} 72L${88 - sw} 130L${84 - sw} 178`, 14)}${L(`M${96 + sw} 72L${112 + sw} 130L${116 + sw} 178`, 14)}
     ${L(`M${100 - hw / 2} 170L${100 - hw / 2 - 3} 244L${100 - hw / 2 - 5} 314`, hw * 0.75)}${L(`M${100 + hw / 2} 170L${100 + hw / 2 + 3} 244L${100 + hw / 2 + 5} 314`, hw * 0.75)}
     ${both('Shoulders', sw - 5, 70, 10, 9)}${both('Chest', sw / 2.4, 84, sw / 2.6, 11)}${both('Arms', sw + 4, 100, 6, 20)}${both('Back', sw * 0.62, 106, 5, 15)}
-    ${e('Core', 100, 128, ww * 0.55, 27)}${both('Glutes', hw / 2, 170, hw / 2.4, 10)}${both('Legs', hw / 2 + 2, 212, hw / 3.4, 32)}${both('Legs', hw / 2 + 4, 274, hw / 5, 22)}</svg><div class="body-3d-wrap"><div class="f3d body-3d" data-ex="standing posture" data-sex="${m.g === 'Female' ? 'Female' : 'Male'}"></div><p class="note">Interactive 3D body model · drag to rotate</p></div>`;
+    ${e('Core', 100, 128, ww * 0.55, 27)}${both('Glutes', hw / 2, 170, hw / 2.4, 10)}${both('Legs', hw / 2 + 2, 212, hw / 3.4, 32)}${both('Legs', hw / 2 + 4, 274, hw / 5, 22)}</svg>`;
   }
   const shrink = (src, w, h, max) => {
     const c = document.createElement('canvas'), k = Math.min(1, max / Math.max(w, h));
