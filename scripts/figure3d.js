@@ -30,6 +30,13 @@
     [/split|lunge|bulgarian|step-?up/i, [ST, mod({0:'0,2.7,0',1:'0,2.3,0',2:'0,1.2,0'})], {db:1, lunge:1}],
     [/squat/i, [ST, sq], {}],
     [/dip/i, [mod({2:'0,1.4,.4',3:'.55,1.9,-.5',4:'.5,1.2,-.35',5:'.3,1,1',6:'.32,.1,1.4'}), mod({0:'0,2.7,0',1:'0,2.3,0',2:'0,.9,.4',3:'.6,1.75,-.8',4:'.5,1.2,-.35',5:'.3,.9,1.1',6:'.32,.1,1.4'})], {bench:1}],
+    [/lat pulldown|pull-?down|chin-?up|pull-?up/i, [mod({3:'.8,2.7,0',4:'.8,2.2,0'}), mod({3:'.65,1.9,.15',4:'.65,1.35,.25'})], {db:1}],
+    [/calf raise|heel raise/i, [ST, mod({5:'.3,1.05,0',6:'.32,.25,-.12'})]],
+    [/dead bug|bicycle crunch|crunch|sit-?up|mountain climber/i, [pr(.75,.1,.55), pr(1.15,.55,.8)]],
+    [/superman/i, [lie([.25,.8,-1.1],[.2,.8,-1.5]), lie([.25,1.15,-1.1],[.2,1.2,-1.5])]],
+    [/wrist curl|reverse wrist/i, [mod({3:'.55,2.1,.1',4:'.65,1.65,.3'}), mod({3:'.55,2.1,.1',4:'.65,1.9,.45'})], {db:1}],
+    [/skipping|jump rope|jump rope/i, [ST, mod({0:'0,3.45,0',1:'0,3.0,0',3:'.85,2.7,0',4:'.95,2.6,0',5:'.35,1.05,0',6:'.35,.3,0'})]],
+    [/arm circles|cool-?down|stretch/i, [mod({3:'.9,2.7,0',4:'.95,2.7,0'}), mod({3:'.4,3.1,0',4:'.45,3.55,0'})]],
   ];
   function mount(el) {
     const name = el.dataset.ex || '';
@@ -40,7 +47,7 @@
       window.Anim.bench(cv, (window.S?.prof || parent.FORM_PROFILE || {}).sex === 'Female' || parent.FORM_PROFILE?.gender === 'Female' ? 'female' : 'male');
       return;
     }
-    const [, frames, prop = {}] = EX.find((e) => e[0].test(name)) || [0, [ST, ST], {}];
+    const [, frames, prop = {}] = EX.find((e) => e[0].test(name)) || [0, [ST, mod({3:'.7,2.5,.1',4:'.75,2.1,.2',5:'.38,1.02,0'})], {}];
     const r = new T.WebGLRenderer({ antialias: true, alpha: true });
     r.setPixelRatio(Math.min(devicePixelRatio, 2));
     el.appendChild(r.domElement);
