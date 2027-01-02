@@ -35,3 +35,10 @@
 .wz .two button:nth-child(3)::after{display:none}
 .wz .two .mf{height:clamp(220px,calc(100vh - 380px),340px)}
 .wz.full{min-height:0;box-sizing:border-box}.wz>*{flex-shrink:0}
+.ch{position:relative;width:max-content;margin:auto}
+.ch img{display:block;height:clamp(220px,calc(100vh - 380px),340px);max-width:100%;object-fit:contain;filter:grayscale(1) brightness(.5);transition:filter .5s}
+.ch .dot{display:none;position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:#ff4d57;box-shadow:0 0 0 6px #ff4d5755}
+.wz-body>div>.ch img{filter:none}
+.wz button[aria-pressed=true] .ch img{filter:drop-shadow(0 0 14px var(--c));animation:pop .8s cubic-bezier(.3,1.5,.5,1) both,breathe 3.5s .8s ease-in-out infinite}
+.ch img{transform-origin:bottom}
+@keyframes pop{from{transform:scale(.9)}to{transform:scale(1)}}@keyframes breathe{50%{transform:scale(1.015)}}
