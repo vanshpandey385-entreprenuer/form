@@ -42,3 +42,4 @@
 .wz button[aria-pressed=true] .ch img{filter:drop-shadow(0 0 14px var(--c));animation:pop .8s cubic-bezier(.3,1.5,.5,1) both,breathe 3.5s .8s ease-in-out infinite}
 .ch img{transform-origin:bottom}
 @keyframes pop{from{transform:scale(.9)}to{transform:scale(1)}}@keyframes breathe{50%{transform:scale(1.015)}}
+.ch img{border-radius:12px}.wz button[aria-pressed=true] .ch img{filter:none}
