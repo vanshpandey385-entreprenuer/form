@@ -29,3 +29,9 @@
 .wz-body{animation:none}.wz h3{animation:in .35s ease}@keyframes in{from{opacity:0;transform:translateX(20px)}}
 @media(prefers-reduced-motion:reduce){.wz *{animation-duration:.01s!important}}
 .mf.fem .body,.mf.fem .hr,.mf.fem .hd{transform:scaleX(.9);transform-origin:100px 0}
+.wz{--card:#101c3a}.wz:has(button[aria-pressed=true] .fem){--card:#351226}
+.wz .two button[aria-pressed=true]{background:linear-gradient(var(--card),var(--card)) bottom/100% 100% no-repeat #111}
+.wz .two button:nth-child(3){grid-column:1/-1;padding:10px;animation:none}
+.wz .two button:nth-child(3)::after{display:none}
+.wz .two .mf{height:clamp(220px,calc(100vh - 380px),340px)}
+.wz.full{min-height:0;box-sizing:border-box}.wz>*{flex-shrink:0}

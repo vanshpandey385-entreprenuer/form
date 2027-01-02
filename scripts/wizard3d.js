@@ -71,6 +71,12 @@
   const x = el('<button type="button" aria-label="Close">×</button>');
   x.onclick = () => window.navigate?.('/');
   $('.wz-top').append(x);
-  setInterval(() => { const on = location.pathname === '/register'; W.classList.toggle('full', on); x.hidden = !on; }, 250);
+  setInterval(() => { const on = location.pathname === '/register'; W.classList.toggle('full', on); x.hidden = !on;
+    /* move to <body> so no page section can paint over it */
+    if (on && W.parentNode !== document.body) document.body.append(W);
+    if (!on && W.parentNode !== f) f.prepend(W);
+    document.documentElement.style.overflow = on ? 'hidden' : ''; }, 150);
+  const msg = f.querySelector('#msg') || document.querySelector('#msg');
+  if (msg) new MutationObserver(() => ($('.wz-err').textContent = msg.textContent)).observe(msg, { childList: true, characterData: true, subtree: true });
   draw();
 })();
