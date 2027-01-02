@@ -33,6 +33,13 @@
   ];
   function mount(el) {
     const name = el.dataset.ex || '';
+    if (window.Anim && /floor press|bench press|chest press|squeeze press|close-grip/i.test(name)) {
+      const cv = document.createElement('canvas'); cv.className = 'bp';
+      el.classList.add('flat'); el.append(cv);
+      el.insertAdjacentHTML('beforeend', '<small>Shown as a barbell bench press. Follow the equipment named in your exercise.</small>');
+      window.Anim.bench(cv, (window.S?.prof || parent.FORM_PROFILE || {}).sex === 'Female' || parent.FORM_PROFILE?.gender === 'Female' ? 'female' : 'male');
+      return;
+    }
     const [, frames, prop = {}] = EX.find((e) => e[0].test(name)) || [0, [ST, ST], {}];
     const r = new T.WebGLRenderer({ antialias: true, alpha: true });
     r.setPixelRatio(Math.min(devicePixelRatio, 2));

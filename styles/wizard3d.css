@@ -43,3 +43,5 @@
 .ch img{transform-origin:bottom}
 @keyframes pop{from{transform:scale(.9)}to{transform:scale(1)}}@keyframes breathe{50%{transform:scale(1.015)}}
 .ch img{border-radius:12px}.wz button[aria-pressed=true] .ch img{filter:none}
+.ch canvas{display:block;width:100%;height:auto;max-width:260px;border-radius:12px;filter:grayscale(1) brightness(.5);transition:filter .4s}
+.ch{width:100%;max-width:260px}.wz button[aria-pressed=true] .ch canvas,.wz-body>div>.ch canvas{filter:none}
